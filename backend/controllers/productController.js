@@ -1,5 +1,5 @@
-const Product = require('../models/Product');
-const cloudinary = require('../config/cloudinary');
+import Product from '../models/Product.js';
+import cloudinary from '../config/cloudinary.js';
 
 const getProducts = async (req, res) => {
   try {
@@ -80,4 +80,4 @@ const deleteProduct = async (req, res) => {
   }
 };
 
-module.exports = { getProducts, getProductById, createProduct, updateProduct, deleteProduct };
+export { getProducts, getProductById, createProduct, updateProduct, deleteProduct };

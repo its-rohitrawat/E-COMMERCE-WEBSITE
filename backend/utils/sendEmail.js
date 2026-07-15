@@ -1,4 +1,4 @@
-const nodemailer = require('nodemailer');
+import nodemailer from 'nodemailer';
 
 const sendEmail = async ({ email, subject, message }) => {
   try {
@@ -24,4 +24,4 @@ const sendEmail = async ({ email, subject, message }) => {
   }
 };
 
-module.exports = sendEmail;
+export default sendEmail;

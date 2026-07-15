@@ -1,5 +1,5 @@
-const Order = require('../models/Order');
-const sendEmail = require('../utils/sendEmail');
+import Order from '../models/Order.js';
+import sendEmail from '../utils/sendEmail.js';
 
 const addOrderItems = async (req, res) => {
   try {
@@ -72,4 +72,4 @@ const updateOrderStatus = async (req, res) => {
   }
 };
 
-module.exports = { addOrderItems, getMyOrders, getOrders, updateOrderStatus };
+export { addOrderItems, getMyOrders, getOrders, updateOrderStatus };

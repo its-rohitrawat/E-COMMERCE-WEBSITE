@@ -1,9 +1,9 @@
-const mongoose = require('mongoose');
-const dotenv = require('dotenv');
-const bcrypt = require('bcryptjs');
-const User = require('./models/User');
-const Product = require('./models/Product');
-const connectDB = require('./config/db');
+import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+import bcrypt from 'bcryptjs';
+import User from './models/User.js';
+import Product from './models/Product.js';
+import connectDB from './config/db.js';
 
 dotenv.config();
 
@@ -16,7 +16,7 @@ const importData = async () => {
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash('password123', salt);
-    
+
     const adminUser = await User.create({
       name: 'Admin User',
       email: 'admin@shopnest.com',
@@ -68,7 +68,7 @@ const importData = async () => {
     ];
 
     await Product.insertMany(products);
-    
+
     console.log('✅ Data Imported Successfully!');
     process.exit();
   } catch (error) {
