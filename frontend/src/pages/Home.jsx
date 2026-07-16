@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import ProductCard from "../components/ProductCard";
 import "../styles/home.css";
 
 const Home = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         const res = await fetch("/api/products");
         const data = await res.json();
-        setProducts(data.slice(0, 4));
+        setProducts(data.slice(0, 6));
       } catch (error) {
         console.error(error);
       } finally {
@@ -21,6 +21,23 @@ const Home = () => {
     };
     fetchProducts();
   }, []);
+
+  useEffect(() => {
+    if (products.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % products.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [products.length]);
+
+  const visibleProducts =
+    products.length > 0
+      ? [
+          products[activeIndex],
+          products[(activeIndex + 1) % products.length],
+          products[(activeIndex + 2) % products.length],
+        ]
+      : [];
 
   return (
     <div className="home-page">
@@ -45,10 +62,35 @@ const Home = () => {
         {loading ? (
           <p className="loading-text">Loading products…</p>
         ) : (
-          <div className="product-grid">
-            {products.map((product) => (
-              <ProductCard key={product._id} product={product} />
-            ))}
+          <div className="product-carousel-wrapper">
+            <div className="product-carousel-track">
+              {visibleProducts.map((product) => (
+                <div key={product._id} className="product-carousel-card">
+                  <img
+                    src={product.imageUrl}
+                    alt={product.name}
+                    className="product-carousel-image"
+                  />
+                  <div className="product-carousel-info">
+                    <h3>{product.name}</h3>
+                    <p className="product-carousel-price">₹{product.price}</p>
+                    <Link to={`/product/${product._id}`} className="btn">
+                      View Details
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="carousel-dots">
+              {products.map((product, index) => (
+                <button
+                  key={product._id}
+                  className={`carousel-dot ${activeIndex === index ? "active" : ""}`}
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Show product ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
         )}
         <div className="featured-footer">

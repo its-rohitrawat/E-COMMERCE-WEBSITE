@@ -54,6 +54,7 @@ const ProductDetail = () => {
       <div className="product-detail">
         <div className="detail-image-container">
           <img src={product.imageUrl} alt={product.name} className="detail-image" />
+          <span className="product-badge">20% OFF</span>
         </div>
 
         <div className="detail-info">
