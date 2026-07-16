@@ -1,8 +1,8 @@
 {
   "name": "shopnest",
   "version": "1.0.0",
-  "author": "Shivansh Vasu",
-  "description": "Full-Stack MERN E-Commerce App",
+  "author": "Rohit Singh Rawat",
+  "description": "Full-Stack SoiShop E-commerce Platform",
   "scripts": {
     "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
     "build": "cd frontend && npm install && npm run build",
