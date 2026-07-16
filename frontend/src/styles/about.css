@@ -1,0 +1,69 @@
+.about-page {
+  padding: 80px 40px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.about-content {
+  text-align: left;
+}
+
+.about-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 32px;
+  filter: grayscale(30%);
+  transition: filter 0.4s ease;
+}
+
+.about-avatar:hover {
+  filter: grayscale(0%);
+}
+
+.about-content h2 {
+  margin-bottom: 4px;
+}
+
+.about-handle {
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
+}
+
+.about-bio {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.about-links a {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  transition: all 0.3s ease;
+}
+
+.about-links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .about-page {
+    padding: 48px 20px;
+  }
+}

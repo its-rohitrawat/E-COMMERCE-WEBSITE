@@ -3,73 +3,88 @@
   justify-content: center;
   align-items: center;
   min-height: 70vh;
+  padding: 40px 20px;
 }
 
 .auth-form {
-  background: #18181b;
-  padding: 40px;
-  border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  background: transparent;
+  padding: 48px 0;
   width: 100%;
   max-width: 420px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  position: relative;
-  overflow: hidden;
-}
-
-.auth-form::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -50%;
-  width: 200%;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, #f97316, transparent);
-  animation: shimmer 3s infinite linear;
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(50%); }
+  gap: 24px;
 }
 
 .auth-form h2 {
-  text-align: center;
-  font-size: 2rem;
-  color: #fff;
-  margin-bottom: 10px;
+  text-align: left;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.auth-form .auth-subtitle {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
 }
 
 .auth-form input {
-  padding: 15px;
-  background: #09090b;
-  border: 1px solid #27272a;
-  border-radius: 8px;
+  padding: 16px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
   font-size: 15px;
-  color: #fff;
+  font-family: var(--font-body);
+  color: var(--text);
   outline: none;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease;
+}
+
+.auth-form input::placeholder {
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .auth-form input:focus {
-  border-color: #f97316;
-  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2);
+  border-color: var(--text);
 }
 
 .auth-form p {
-  text-align: center;
-  margin-top: 15px;
-  color: #a1a1aa;
+  text-align: left;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.auth-form .auth-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.auth-form .btn {
+  margin-top: 16px;
+  width: 100%;
+}
+
+.auth-form .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .auth-form a {
-  color: #f97316;
-  font-weight: 600;
+  color: var(--accent);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
 }
 
 .auth-form a:hover {
-  text-decoration: underline;
+  border-color: var(--accent);
 }

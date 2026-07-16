@@ -1,0 +1,153 @@
+/* Shared page layout for text/content pages */
+.page-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  line-height: 1.8;
+}
+
+.page-container h2 {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-container h4 {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+.page-container p {
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.page-container .page-note {
+  margin-top: 40px;
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* Profile */
+.profile-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 32px;
+  margin-bottom: 40px;
+}
+
+.profile-info p {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.profile-badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  margin-top: 12px;
+}
+
+.profile-orders h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+}
+
+.order-card {
+  border: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 1px;
+  transition: background 0.3s ease;
+}
+
+.order-card:hover {
+  background: #EDE8E2;
+}
+
+.order-card p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.order-status {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+}
+
+.order-status.delivered { color: #16a34a; }
+.order-status.shipped { color: #2563eb; }
+.order-status.pending { color: #d97706; }
+
+.profile-empty {
+  text-align: center;
+  padding: 48px;
+  border: 1px solid var(--border);
+}
+
+.profile-empty p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Order success */
+.success-page {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 0 40px;
+  text-align: center;
+}
+
+.success-page h2 {
+  color: #16a34a;
+  margin-bottom: 16px;
+}
+
+.success-page p {
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .page-container,
+  .profile-page {
+    padding: 40px 20px;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

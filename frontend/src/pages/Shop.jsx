@@ -26,16 +26,20 @@ const Shop = () => {
 
   return (
     <div className="shop-container">
-      <h2>All Products</h2>
+      <div className="shop-header">
+        <span className="section-label">Collection</span>
+        <h2>All Products</h2>
+        <p>Discover our curated selection of premium products.</p>
+      </div>
       <input 
         type="text" 
-        placeholder="Search products..." 
+        placeholder="Search products" 
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         className="search-bar"
       />
       {loading ? (
-        <div>Loading...</div>
+        <p className="loading-text">Loading products…</p>
       ) : (
         <div className="product-grid">
           {filteredProducts.map((product) => (
